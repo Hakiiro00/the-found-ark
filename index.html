@@ -1,32 +1,38 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Found Ark, gioco di ruolo d'azione per Android</title>
-<meta name="description" content="Sei zone attorno all'Arca, quindici boss da imparare, sei armi da vincere e fondere. Un gioco di ruolo d'azione per Android che si gioca con un pollice.">
+<title>The Found Ark, an action RPG for Android</title>
+<meta name="description" content="Six zones around the Ark, fifteen bosses to learn, six weapons to win and fuse. An offline action RPG for Android, played with one thumb.">
 <meta name="theme-color" content="#141a33">
 <!-- Verifica di Google Search Console: non togliere -->
 <meta name="google-site-verification" content="8PtLMw0V9WjWBEErEDSP_PfPJHgbCzazEB0ku98x8Bs">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Found Ark">
-<meta property="og:description" content="Leggi i segni a terra, schiva, batti quindici boss e fondi le loro armi. Con un pollice.">
+<meta property="og:description" content="Read the marks on the ground, dodge, beat fifteen bosses and fuse their weapons. With one thumb.">
 <meta property="og:url" content="https://hakiiro00.github.io/the-found-ark/">
-<meta property="og:image" content="https://hakiiro00.github.io/the-found-ark/img/condivisione.jpg">
+<link rel="canonical" href="https://hakiiro00.github.io/the-found-ark/">
+<link rel="alternate" hreflang="en" href="https://hakiiro00.github.io/the-found-ark/">
+<link rel="alternate" hreflang="it" href="https://hakiiro00.github.io/the-found-ark/it/">
+<link rel="alternate" hreflang="x-default" href="https://hakiiro00.github.io/the-found-ark/">
+<meta property="og:image" content="https://hakiiro00.github.io/the-found-ark/img/condivisione_en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icona.webp" type="image/webp">
 <link rel="preload" href="font/titolo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
-<a class="salta" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto">Skip to content</a>
 <header>
   <a class="marchio" href="#inizio"><img src="img/icona.webp" alt="" width="40" height="40">The Found Ark</a>
-  <nav aria-label="Sezioni">
-    <a href="#prova">Prova</a>
-    <a href="#boss">Boss</a>
-    <a href="#armi">Armi</a>
-    <a href="#schermate">Schermate</a>
+  <nav aria-label="Sections">
+    <a href="#prova">Try it</a>
+    <a href="#boss">Bosses</a>
+    <a href="#armi">Weapons</a>
+    <a href="#schermate">Screenshots</a>
+    <a class="resta" href="#test">Testers</a>
+    <a class="resta" href="it/" hreflang="it" lang="it">Italiano</a>
   </nav>
 </header>
 
@@ -59,33 +65,33 @@
   </div>
   <div class="titolo">
     <h1>The Found Ark</h1>
-    <p>Sei zone circondano l'Arca, con quindici boss da imparare. Tu muovi il Prescelto con un pollice, lui colpisce da solo.</p>
+    <p>Six zones surround the Ark, with fifteen bosses to learn. You move the Chosen One with one thumb, and he attacks on his own.</p>
     <div class="tasti">
-      <a class="tasto" data-link="store" href="#prova">Prova uno scontro</a>
-      <a class="tasto vuoto" href="#boss">Guarda i boss</a>
+      <a class="tasto" href="#test">Become a tester</a>
+      <a class="tasto vuoto" href="#prova">Try a fight</a>
     </div>
-    <p class="nota" data-stato>Gioco di ruolo d'azione per Android. In arrivo.</p>
+    <p class="nota">Action RPG for Android, now looking for testers.</p>
   </div>
 </section>
 
 <section class="prova" id="prova">
   <div class="largo due">
     <div>
-      <h2>Ogni colpo si vede prima di arrivare</h2>
-      <p>Il rosso a terra mostra dove cadrà l'attacco. Quando si riempie, colpisce: esci in tempo, poi torna sotto.</p>
-      <p>Qui c'è Capocava, il primo boss, in una versione ridotta per il browser. A metà vita cambia attacchi, come nel gioco.</p>
+      <h2>You see every hit before it lands</h2>
+      <p>Red on the ground shows where an attack will fall. When it fills up, it hits: get out in time, then step back in.</p>
+      <p>This is Quarrymaster, the first boss, in a small version for your browser. At half health its attacks change, just like in the game.</p>
       <dl class="comandi">
-        <div><dt>Telefono</dt><dd>Trascina il dito sull'arena</dd></div>
-        <div><dt>Computer</dt><dd>Frecce, WASD o mouse premuto</dd></div>
-        <div><dt>Attacco</dt><dd>Da solo, quando sei vicino</dd></div>
+        <div><dt>Phone</dt><dd>Drag your finger across the arena</dd></div>
+        <div><dt>Computer</dt><dd>Arrow keys, WASD or hold the mouse</dd></div>
+        <div><dt>Attack</dt><dd>Automatic when you're close</dd></div>
       </dl>
     </div>
     <div class="arena">
-      <canvas id="campo" tabindex="0" role="img" aria-label="Arena con il Prescelto e il boss Capocava"></canvas>
+      <canvas id="campo" tabindex="0" role="img" aria-label="Arena with the Chosen One and the boss Quarrymaster"></canvas>
       <div class="velo" id="velo">
-        <h3 id="esito" aria-live="polite">Capocava ti aspetta</h3>
-        <p id="dettaglio">Hai tre vite.</p>
-        <button class="tasto" id="via" type="button">Combatti</button>
+        <h3 id="esito" aria-live="polite">Quarrymaster is waiting</h3>
+        <p id="dettaglio">You have three lives.</p>
+        <button class="tasto" id="via" type="button">Fight</button>
       </div>
     </div>
   </div>
@@ -94,127 +100,127 @@
 <section id="boss" aria-labelledby="t-boss">
   <div class="intro">
     <div class="largo">
-      <h2 id="t-boss">Quindici boss, uno dopo l'altro in cerchio</h2>
-      <p>Le zone sono una sola mappa, senza caricamenti. Ogni boss ha la sua arena, si apre a un certo livello, teme un'arma e ne lascia sempre una: sai quale prima di combattere.</p>
+      <h2 id="t-boss">Fifteen bosses in one big circle</h2>
+      <p>They watched over a sleeping Colossus, until the First Voice changed its lullaby. Their arenas share one map with no loading, and each opens at a set level. Every boss has one weakness and one weapon to drop: you know both before the fight.</p>
     </div>
   </div>
   <section class="zona z1" aria-labelledby="z1">
     <div class="largo n2">
-      <div class="nome"><img src="img/cristallo.webp" width="187" height="300" alt="" loading="lazy"><div><h3 id="z1">Cave Azzurre</h3><p>Roccia blu e cristalli. Da qui parte il giro.</p></div></div>
+      <div class="nome"><img src="img/cristallo.webp" width="187" height="300" alt="" loading="lazy"><div><h3 id="z1">Azure Caves</h3><p>Blue rock and crystals. The circle starts here.</p></div></div>
       <article>
-        <div class="posa"><img src="img/boss_capocava.webp" width="364" height="460" alt="Capocava" loading="lazy"></div>
-        <h4>Capocava</h4>
-        <p>Carica a testa bassa, poi manda la trivella in linea retta.</p>
-        <ul><li>Livello 5</li><li>Teme Spada</li><li>Lascia Spada</li></ul>
+        <div class="posa"><img src="img/boss_capocava.webp" width="364" height="460" alt="Quarrymaster" loading="lazy"></div>
+        <h4>Quarrymaster</h4>
+        <p>It charges head down, then sends its drill in a straight line.</p>
+        <ul><li>Level 5</li><li>Weak to Sword</li><li>Drops Sword</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_spaccavena.webp" width="499" height="560" alt="Spaccavena" loading="lazy"></div>
-        <h4>Spaccavena</h4>
-        <p>I suoi picconi aprono nel terreno una vena a zig-zag.</p>
-        <ul><li>Livello 12</li><li>Teme Spada</li><li>Lascia Maglio</li></ul>
+        <div class="posa"><img src="img/boss_spaccavena.webp" width="499" height="560" alt="Veinbreaker" loading="lazy"></div>
+        <h4>Veinbreaker</h4>
+        <p>Its pickaxes open a zigzag vein in the ground.</p>
+        <ul><li>Level 12</li><li>Weak to Sword</li><li>Drops Maul</li></ul>
       </article>
     </div>
   </section>
   <section class="zona z2" aria-labelledby="z2">
     <div class="largo n3">
-      <div class="nome"><img src="img/albero_vena.webp" width="279" height="320" alt="" loading="lazy"><div><h3 id="z2">Bosco delle Vene</h3><p>Foglie verdi sopra, radici rosse sotto.</p></div></div>
+      <div class="nome"><img src="img/albero_vena.webp" width="279" height="320" alt="" loading="lazy"><div><h3 id="z2">Vein Forest</h3><p>Green leaves above, red roots below.</p></div></div>
       <article>
-        <div class="posa"><img src="img/boss_cervo.webp" width="450" height="560" alt="Cervo di Corteccia" loading="lazy"></div>
-        <h4>Cervo di Corteccia</h4>
-        <p>Carica, e dove ti fermi spuntano radici.</p>
-        <ul><li>Livello 19</li><li>Teme Maglio</li><li>Lascia Arco</li></ul>
+        <div class="posa"><img src="img/boss_cervo.webp" width="450" height="560" alt="Bark Stag" loading="lazy"></div>
+        <h4>Bark Stag</h4>
+        <p>It charges, and roots spring up where you stop.</p>
+        <ul><li>Level 19</li><li>Weak to Maul</li><li>Drops Bow</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_tre_spine.webp" width="503" height="560" alt="Tre Spine" loading="lazy"></div>
-        <h4>Tre Spine</h4>
-        <p>Tre sorelle, tre strisce di spine che si incrociano, una sola vita.</p>
-        <ul><li>Livello 25</li><li>Teme Arco</li><li>Lascia Spada</li></ul>
+        <div class="posa"><img src="img/boss_tre_spine.webp" width="503" height="560" alt="Three Thorns" loading="lazy"></div>
+        <h4>Three Thorns</h4>
+        <p>Three sentries in one body, three strips of thorns that cross.</p>
+        <ul><li>Level 25</li><li>Weak to Bow</li><li>Drops Sword</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_madre_radice.webp" width="385" height="540" alt="Madre Radice" loading="lazy"></div>
-        <h4>Madre Radice</h4>
-        <p>Ti chiude dentro un cerchio di radici.</p>
-        <ul><li>Livello 32</li><li>Teme Spada</li><li>Lascia Maglio</li></ul>
+        <div class="posa"><img src="img/boss_madre_radice.webp" width="385" height="540" alt="Mother Root" loading="lazy"></div>
+        <h4>Mother Root</h4>
+        <p>She closes you inside a ring of roots.</p>
+        <ul><li>Level 32</li><li>Weak to Sword</li><li>Drops Maul</li></ul>
       </article>
     </div>
   </section>
   <section class="zona z3" aria-labelledby="z3">
     <div class="largo n2">
-      <div class="nome"><img src="img/colonna.webp" width="97" height="320" alt="" loading="lazy"><div><h3 id="z3">Città Sospesa</h3><p>Pietra chiara, colonne e vento.</p></div></div>
+      <div class="nome"><img src="img/colonna.webp" width="97" height="320" alt="" loading="lazy"><div><h3 id="z3">Hanging City</h3><p>Pale stone, columns and wind.</p></div></div>
       <article>
-        <div class="posa"><img src="img/boss_funambola.webp" width="560" height="533" alt="Funambola Cieca" loading="lazy"></div>
-        <h4>Funambola Cieca</h4>
-        <p>Tende un filo sull'arena e poi ci passa sopra.</p>
-        <ul><li>Livello 39</li><li>Teme Arco</li><li>Lascia Lame gemelle</li></ul>
+        <div class="posa"><img src="img/boss_funambola.webp" width="560" height="533" alt="Blind Ropewalker" loading="lazy"></div>
+        <h4>Blind Ropewalker</h4>
+        <p>She stretches a wire across the arena, then runs along it.</p>
+        <ul><li>Level 39</li><li>Weak to Bow</li><li>Drops Twin Blades</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_duellante.webp" width="335" height="420" alt="Duellante Vuoto" loading="lazy"></div>
-        <h4>Duellante Vuoto</h4>
-        <p>Scatta, si gira, scatta ancora. Poi apre una raffica.</p>
-        <ul><li>Livello 46</li><li>Teme Lame gemelle</li><li>Lascia Arco</li></ul>
+        <div class="posa"><img src="img/boss_duellante.webp" width="335" height="420" alt="Hollow Duelist" loading="lazy"></div>
+        <h4>Hollow Duelist</h4>
+        <p>It dashes, turns and dashes again. Then comes a volley.</p>
+        <ul><li>Level 46</li><li>Weak to Twin Blades</li><li>Drops Bow</li></ul>
       </article>
     </div>
   </section>
   <section class="zona z4" aria-labelledby="z4">
     <div class="largo n3">
-      <div class="nome"><img src="img/costola.webp" width="307" height="320" alt="" loading="lazy"><div><h3 id="z4">Deserto di Cenere</h3><p>Ossa enormi e braci sotto la sabbia.</p></div></div>
+      <div class="nome"><img src="img/costola.webp" width="307" height="320" alt="" loading="lazy"><div><h3 id="z4">Ashen Desert</h3><p>Huge bones, and embers under the sand.</p></div></div>
       <article>
-        <div class="posa"><img src="img/boss_sciacallo.webp" width="560" height="416" alt="Sciacallo di Vetro" loading="lazy"></div>
-        <h4>Sciacallo di Vetro</h4>
-        <p>Corre e lascia schegge che restano piantate a terra.</p>
-        <ul><li>Livello 53</li><li>Teme Lame gemelle</li><li>Lascia Lanterna</li></ul>
+        <div class="posa"><img src="img/boss_sciacallo.webp" width="560" height="416" alt="Glass Jackal" loading="lazy"></div>
+        <h4>Glass Jackal</h4>
+        <p>It dashes and plants shards that burst three seconds later.</p>
+        <ul><li>Level 53</li><li>Weak to Twin Blades</li><li>Drops Lantern</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_fabbro.webp" width="548" height="560" alt="Fabbro Sepolto" loading="lazy"></div>
-        <h4>Fabbro Sepolto</h4>
-        <p>È sepolto fino alla vita, ma il martello arriva lontano.</p>
-        <ul><li>Livello 59</li><li>Teme Lanterna</li><li>Lascia Lanterna</li></ul>
+        <div class="posa"><img src="img/boss_fabbro.webp" width="548" height="560" alt="Buried Smith" loading="lazy"></div>
+        <h4>Buried Smith</h4>
+        <p>He is buried to the waist, but his hammer reaches far.</p>
+        <ul><li>Level 59</li><li>Weak to Lantern</li><li>Drops Lantern</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_verme.webp" width="378" height="500" alt="Verme di Brace" loading="lazy"></div>
-        <h4>Verme di Brace</h4>
-        <p>Sparisce sotto la cenere e riemerge dove sei tu.</p>
-        <ul><li>Livello 66</li><li>Teme Maglio</li><li>Lascia Lame gemelle</li></ul>
+        <div class="posa"><img src="img/boss_verme.webp" width="378" height="500" alt="Ember Worm" loading="lazy"></div>
+        <h4>Ember Worm</h4>
+        <p>It vanishes under the ash and comes up where you are.</p>
+        <ul><li>Level 66</li><li>Weak to Maul</li><li>Drops Twin Blades</li></ul>
       </article>
     </div>
   </section>
   <section class="zona z5" aria-labelledby="z5">
     <div class="largo n2">
-      <div class="nome"><img src="img/campana_rotta.webp" width="221" height="270" alt="" loading="lazy"><div><h3 id="z5">Torre dei Rintocchi</h3><p>Mattoni viola, bronzo e campane rotte.</p></div></div>
+      <div class="nome"><img src="img/campana_rotta.webp" width="221" height="270" alt="" loading="lazy"><div><h3 id="z5">Tolling Tower</h3><p>Purple brick, bronze and broken bells.</p></div></div>
       <article>
-        <div class="posa"><img src="img/boss_coro_spezzato.webp" width="353" height="560" alt="Coro Spezzato" loading="lazy"></div>
-        <h4>Coro Spezzato</h4>
-        <p>Cinque maschere, cinque spicchi d'arena. Cantano a turno.</p>
-        <ul><li>Livello 73</li><li>Teme Lanterna</li><li>Lascia Campana</li></ul>
+        <div class="posa"><img src="img/boss_coro_spezzato.webp" width="353" height="560" alt="Broken Choir" loading="lazy"></div>
+        <h4>Broken Choir</h4>
+        <p>Five masks, five slices of the arena. They sing in turn.</p>
+        <ul><li>Level 73</li><li>Weak to Lantern</li><li>Drops Bell</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_custode_muto.webp" width="350" height="560" alt="Custode Muto" loading="lazy"></div>
-        <h4>Custode Muto</h4>
-        <p>Non parla. Manda onde, una dietro l'altra.</p>
-        <ul><li>Livello 80</li><li>Teme Campana</li><li>Lascia Lanterna</li></ul>
+        <div class="posa"><img src="img/boss_custode_muto.webp" width="350" height="560" alt="Mute Keeper" loading="lazy"></div>
+        <h4>Mute Keeper</h4>
+        <p>It doesn't speak. It sends waves, one after another.</p>
+        <ul><li>Level 80</li><li>Weak to Bell</li><li>Drops Lantern</li></ul>
       </article>
     </div>
   </section>
   <section class="zona z6" aria-labelledby="z6">
     <div class="largo n3">
-      <div class="nome"><img src="img/arteria.webp" width="127" height="320" alt="" loading="lazy"><div><h3 id="z6">Cuore del Colosso</h3><p>Carne, pietra rossa e un battito sotto i piedi.</p></div></div>
+      <div class="nome"><img src="img/arteria.webp" width="127" height="320" alt="" loading="lazy"><div><h3 id="z6">Colossus Heart</h3><p>Flesh, red stone and a heartbeat under your feet.</p></div></div>
       <article>
-        <div class="posa"><img src="img/boss_guardia.webp" width="502" height="560" alt="Guardia del Battito" loading="lazy"></div>
-        <h4>Guardia del Battito</h4>
-        <p>Colpisce solo a tempo. Impara il ritmo.</p>
-        <ul><li>Livello 86</li><li>Teme Lame gemelle</li><li>Lascia Arco</li></ul>
+        <div class="posa"><img src="img/boss_guardia.webp" width="502" height="560" alt="Heartbeat Guard" loading="lazy"></div>
+        <h4>Heartbeat Guard</h4>
+        <p>Its blows fall on the beat. Learn the rhythm.</p>
+        <ul><li>Level 86</li><li>Weak to Twin Blades</li><li>Drops Bow</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_gemella.webp" width="361" height="560" alt="Gemella d'Ombra" loading="lazy"></div>
-        <h4>Gemella d'Ombra</h4>
-        <p>Sei tu, fatto d'ombra. Rifà la tua ultima abilità.</p>
-        <ul><li>Livello 93</li><li>Teme Arco</li><li>Lascia Lame gemelle</li></ul>
+        <div class="posa"><img src="img/boss_gemella.webp" width="361" height="560" alt="Shadow Twin" loading="lazy"></div>
+        <h4>Shadow Twin</h4>
+        <p>That's you, made of shadow. She repeats your last ability.</p>
+        <ul><li>Level 93</li><li>Weak to Bow</li><li>Drops Twin Blades</li></ul>
       </article>
       <article>
-        <div class="posa"><img src="img/boss_prima_voce.webp" width="405" height="560" alt="Prima Voce" loading="lazy"></div>
-        <h4>Prima Voce</h4>
-        <p>Tre fasi, con gli attacchi di tutti gli altri.</p>
-        <ul><li>Livello 100</li><li>Teme Lanterna</li><li>Lascia Campana</li></ul>
+        <div class="posa"><img src="img/boss_prima_voce.webp" width="405" height="560" alt="First Voice" loading="lazy"></div>
+        <h4>First Voice</h4>
+        <p>Three phases, with attacks taken from every other zone.</p>
+        <ul><li>Level 100</li><li>Weak to Lantern</li><li>Drops Bell</li></ul>
       </article>
     </div>
   </section>
@@ -222,61 +228,73 @@
 
 <section class="armi" id="armi">
   <div class="largo">
-    <h2>Sei armi, tutte insieme</h2>
-    <p class="sotto">Una in mano, le altre cinque attorno a te: attaccano e usano le abilità da sole. Parti con la Spada, il resto si vince dai boss. Niente casse, niente estrazioni a sorte.</p>
+    <h2>Six weapons, all at once</h2>
+    <p class="sotto">One in your hand, the other five around you: they attack and use their abilities on their own. You start with the Sword and win the rest from bosses. No chests, no random draws.</p>
     <ul class="rastrelliera">
-      <li><img src="img/arma_veloce.webp" width="83" height="400" alt="" loading="lazy"><h3>Spada</h3><strong>Faglia</strong><p>Una crepa azzurra corre in linea retta e colpisce tutto quello che attraversa.</p></li>
-      <li><img src="img/arma_maglio.webp" width="177" height="400" alt="" loading="lazy"><h3>Maglio</h3><strong>Rintocco</strong><p>Un'onda attorno a te che stordisce i nemici per 1,2 secondi.</p></li>
-      <li><img src="img/arma_arco.webp" width="356" height="400" alt="" loading="lazy"><h3>Arco</h3><strong>Filo teso</strong><p>Una freccia lega fino a 5 nemici e li tira uno verso l'altro.</p></li>
-      <li><img src="img/arma_lame.webp" width="161" height="400" alt="" loading="lazy"><h3>Lame gemelle</h3><strong>Eco</strong><p>Tre colpi di fila sullo stesso punto.</p></li>
-      <li><img src="img/arma_lanterna.webp" width="126" height="400" alt="" loading="lazy"><h3>Lanterna</h3><strong>Marea di cenere</strong><p>Cenere a terra per 4 secondi: ferisce e rallenta.</p></li>
-      <li><img src="img/arma_campana.webp" width="188" height="400" alt="" loading="lazy"><h3>Campana</h3><strong>Accordo</strong><p>Uno scudo per 5 secondi, e le altre armi si ricaricano prima.</p></li>
+      <li><img src="img/arma_veloce.webp" width="83" height="400" alt="" loading="lazy"><h3>Sword</h3><strong>Rift</strong><p>A blue crack runs in a straight line and hits everything in its path.</p></li>
+      <li><img src="img/arma_maglio.webp" width="177" height="400" alt="" loading="lazy"><h3>Maul</h3><strong>Toll</strong><p>A shockwave around you that stuns enemies for 1.2 seconds.</p></li>
+      <li><img src="img/arma_arco.webp" width="356" height="400" alt="" loading="lazy"><h3>Bow</h3><strong>Taut Thread</strong><p>An arrow binds up to 5 enemies and pulls them together.</p></li>
+      <li><img src="img/arma_lame.webp" width="161" height="400" alt="" loading="lazy"><h3>Twin Blades</h3><strong>Echo</strong><p>Three hits in a row on the same spot.</p></li>
+      <li><img src="img/arma_lanterna.webp" width="126" height="400" alt="" loading="lazy"><h3>Lantern</h3><strong>Ash Tide</strong><p>Ash on the ground for 4 seconds: it hurts and slows enemies.</p></li>
+      <li><img src="img/arma_campana.webp" width="188" height="400" alt="" loading="lazy"><h3>Bell</h3><strong>Chord</strong><p>A shield for 5 seconds, and your other weapons recharge faster.</p></li>
     </ul>
     <div class="fusione">
       <div>
-        <h3>Tre copie uguali ne fanno una più rara</h3>
-        <p>Per questo conviene tornare dai boss già battuti: ogni vittoria è un'altra copia. Una Mitica colpisce dieci volte più forte di una Comune.</p>
+        <h3>Three matching copies make a rarer one</h3>
+        <p>That's why it pays to go back to bosses you've already beaten: every win is another copy. A Mythic hits ten times harder than a Common.</p>
       </div>
       <ol class="scala">
-        <li style="--p:0.1;--c:#c9c3b5"><b>×1</b><i></i><span>Comune</span></li>
-        <li style="--p:0.16;--c:#5fbf7a"><b>×1,6</b><i></i><span>Non comune</span></li>
-        <li style="--p:0.25;--c:#4f9be0"><b>×2,5</b><i></i><span>Rara</span></li>
-        <li style="--p:0.4;--c:#a66bd6"><b>×4</b><i></i><span>Epica</span></li>
-        <li style="--p:0.63;--c:#e3a93c"><b>×6,3</b><i></i><span>Leggendaria</span></li>
-        <li style="--p:1;--c:#e0584f"><b>×10</b><i></i><span>Mitica</span></li>
+        <li style="--p:0.1;--c:#c9c3b5"><b>×1</b><i></i><span>Common</span></li>
+        <li style="--p:0.16;--c:#5fbf7a"><b>×1.6</b><i></i><span>Uncommon</span></li>
+        <li style="--p:0.25;--c:#4f9be0"><b>×2.5</b><i></i><span>Rare</span></li>
+        <li style="--p:0.4;--c:#a66bd6"><b>×4</b><i></i><span>Epic</span></li>
+        <li style="--p:0.63;--c:#e3a93c"><b>×6.3</b><i></i><span>Legendary</span></li>
+        <li style="--p:1;--c:#e0584f"><b>×10</b><i></i><span>Mythic</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <section class="schermate" id="schermate">
-  <div class="largo"><h2>Dal gioco</h2></div>
-  <ul class="fila" tabindex="0" aria-label="Schermate del gioco">
-    <li><img src="img/schermata_funambola.webp" width="623" height="1100" loading="lazy" alt="La Funambola Cieca lancia raffiche a ventaglio nella Città Sospesa"><span>Funambola Cieca, livello 39</span></li>
-    <li><img src="img/schermata_coro.webp" width="623" height="1100" loading="lazy" alt="Il Coro Spezzato accende di rosso gli spicchi dell'arena"><span>Coro Spezzato, livello 73</span></li>
-    <li><img src="img/schermata_armi.webp" width="623" height="1100" loading="lazy" alt="Il menu Armi alla base, con i sei slot e il pulsante Fondi"><span>Le armi, alla base</span></li>
-    <li><img src="img/schermata_sciacallo.webp" width="623" height="1100" loading="lazy" alt="Lo Sciacallo di Vetro ha piantato schegge nel Deserto di Cenere"><span>Sciacallo di Vetro, livello 53</span></li>
-    <li><img src="img/schermata_guardia.webp" width="623" height="1100" loading="lazy" alt="La Guardia del Battito colpisce in tre cerchi nel Cuore del Colosso"><span>Guardia del Battito, livello 86</span></li>
+  <div class="largo"><h2>From the game</h2></div>
+  <ul class="fila" tabindex="0" aria-label="Game screenshots">
+    <li><img src="img/schermata_funambola_en.webp" width="623" height="1100" loading="lazy" alt="The Blind Ropewalker fires a fan of shots in the Hanging City"><span>Blind Ropewalker, level 39</span></li>
+    <li><img src="img/schermata_coro_en.webp" width="623" height="1100" loading="lazy" alt="The Broken Choir lights up slices of the arena in red"><span>Broken Choir, level 73</span></li>
+    <li><img src="img/schermata_armi_en.webp" width="623" height="1100" loading="lazy" alt="The Weapons menu at base camp, with six slots and the Fuse button"><span>Your weapons, at base camp</span></li>
+    <li><img src="img/schermata_diario_en.webp" width="623" height="1100" loading="lazy" alt="The diary, with the stars for each guardian and the story of Three Thorns"><span>Three stars per boss</span></li>
+    <li><img src="img/schermata_guardia_en.webp" width="623" height="1100" loading="lazy" alt="The Heartbeat Guard's circles in the Colossus Heart"><span>Heartbeat Guard, level 86</span></li>
   </ul>
 </section>
 
-<section class="fine" id="uscita">
+<section class="fine" id="test">
   <div class="largo due">
-    <img src="img/eroe.webp" width="280" height="560" loading="lazy" alt="Il Prescelto, con la spada in mano">
+    <img src="img/eroe.webp" width="280" height="560" loading="lazy" alt="The Chosen One, sword in hand">
     <div>
-      <h2>In arrivo su Android</h2>
-      <p data-uscita>The Found Ark si sta preparando per il Play Store. Il link per installarlo comparirà qui.</p>
+      <h2>Testers wanted</h2>
+      <p>Before this game can be published, Google wants at least 12 people in the test for 14 days in a row. It takes three steps, always with the same Google account.</p>
+      <ol class="passi">
+        <li>
+          <div><h3>Join the group</h3><p>It lets Google Play recognize you. Other members can't see your email.</p></div>
+          <a class="tasto" href="https://groups.google.com/g/the-found-ark-testers/about" target="_blank" rel="noopener">Open the group</a>
+        </li>
+        <li>
+          <div><h3>Become a tester</h3><p>If the page says the app isn't available, try again in a few hours.</p></div>
+          <a class="tasto" href="https://play.google.com/apps/testing/app.thefoundark.gioco" target="_blank" rel="noopener">Open the test page</a>
+        </li>
+        <li>
+          <div><h3>Install and play</h3><p>The install link is on that same page. Stay in the test for 14 days and play whenever you like.</p></div>
+        </li>
+      </ol>
+      <p>Got bored or stuck? Took a hit that felt unfair? In the game, open Pause, then Send feedback.</p>
       <ul class="fatti">
-        <li>Funziona senza connessione</li>
-        <li>Nessuna pubblicità</li>
-        <li>Nessun acquisto</li>
-        <li>Nessun account</li>
-        <li>In italiano e in inglese</li>
+        <li>Free</li>
+        <li>Android 7 or newer</li>
+        <li>Works offline</li>
+        <li>No ads</li>
+        <li>No purchases</li>
+        <li>No sign-up</li>
+        <li>English and Italian</li>
       </ul>
-      <div class="tasti">
-        <a class="tasto" data-link="store" href="#prova">Prova uno scontro</a>
-        <a class="tasto vuoto" data-link="tester" href="#" hidden>Diventa tester</a>
-      </div>
     </div>
   </div>
 </section>
@@ -285,8 +303,9 @@
 <footer>
   <div class="largo">
     <span>The Found Ark</span>
-    <span>Fatto con Godot Engine. Caratteri Marcellus e Alegreya Sans.</span>
-    <a href="#inizio">Torna su</a>
+    <span>Made with Godot Engine. Fonts: Marcellus and Alegreya Sans.</span>
+    <a href="privacy.html#en">Privacy</a>
+    <a href="#inizio">Back to top</a>
   </div>
 </footer>
 <script src="sito.js"></script>

@@ -22,7 +22,7 @@ header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-betwee
 .marchio{display:flex;align-items:center;gap:12px;font:400 21px Titolo,serif;text-decoration:none;white-space:nowrap}
 .marchio img{border-radius:9px}
 nav{display:flex;gap:4px}
-nav a{padding:10px 14px;text-decoration:none;font-weight:700;border-radius:8px}
+nav a{padding:10px 14px;text-decoration:none;white-space:nowrap;font-weight:700;border-radius:8px}
 nav a:hover{background:var(--pannello)}
 
 .tasti{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -109,9 +109,16 @@ article ul{margin-top:12px;font-weight:700;display:flex;flex-wrap:wrap;gap:2px 1
 
 .fine{background:linear-gradient(rgba(16,58,72,.72),rgba(16,58,72,.72)),url(img/terreno_campo.webp) center/420px;padding-block:clamp(56px,6vw,90px) 0}
 .fine .due{grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr)}
-.fine img{height:clamp(420px,46vw,560px);width:auto;justify-self:center;margin-bottom:-34px}
+.fine img{height:clamp(420px,46vw,560px);width:auto;justify-self:center;align-self:end;margin-bottom:-34px}
 .fine .due>div{padding-bottom:clamp(56px,6vw,90px)}
 .fine p{margin-top:16px;font-size:20px}
+.passi{margin:26px 0 24px;counter-reset:passo;border-top:1px solid #4d8b9c}
+.passi li{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid #4d8b9c;counter-increment:passo}
+.passi li::before{content:counter(passo);flex:0 0 1em;font:400 46px/1 Titolo,serif;color:var(--oro)}
+.passi li>div{flex:1}
+.passi h3{font-size:26px}
+.fine .passi p{margin-top:4px;font-size:18px}
+.passi .tasto{flex:0 0 auto}
 .fatti{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
 .fatti li{padding:8px 16px;border-radius:8px;background:#0d2f3c;font-weight:700}
 footer{position:relative;background:#0e1328;padding-block:26px;font-size:16px}
@@ -128,12 +135,16 @@ footer a{padding-block:4px}
   .n3 article:last-child h4{margin-top:40px}
   .rastrelliera{grid-template-columns:repeat(3,minmax(0,1fr))}
   .fusione{grid-template-columns:1fr}
+  nav a{padding:10px 9px}
+  .passi li{flex-wrap:wrap;gap:14px 16px}
+  .passi li>div{flex:1 1 70%}
+  .passi .tasto{margin-left:62px}
 }
 @media(max-width:760px){
   body{font-size:17px}
   header{gap:6px}.marchio{font-size:18px;gap:9px}
   nav a{padding:10px 8px;font-size:16px}
-  nav a:last-child,nav a:first-child{display:none}
+  nav a:not(.resta){display:none}
   .apre{align-items:flex-start;height:auto;min-height:0;max-height:none;padding-bottom:110vw}
   .titolo{width:auto;margin:34px 20px 0}
   h1{font-size:clamp(46px,14.5vw,76px)}

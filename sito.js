@@ -1,23 +1,18 @@
 'use strict';
-/* DA RIEMPIRE quando ci sono. Vuoto = il pulsante non compare.
-   store:  link del Play Store
-   tester: link per iscriversi alla prova chiusa (un modulo, o "mailto:indirizzo") */
-const LINK = { store: '', tester: '' };
-
-for (const a of document.querySelectorAll('[data-link]')) {
-  const u = LINK[a.dataset.link];
-  if (!u) continue;
-  a.href = u;
-  a.hidden = false;
-  if (a.dataset.link === 'store') a.textContent = 'Installa dal Play Store';
-}
-if (LINK.store) {
-  document.querySelector('[data-stato]').textContent = "Gioco di ruolo d'azione per Android. Gratis.";
-  document.querySelector('.fine h2').textContent = 'Su Android, gratis';
-  document.querySelector('[data-uscita]').textContent = 'The Found Ark è sul Play Store.';
-} else if (LINK.tester) {
-  document.querySelector('[data-uscita]').textContent = 'Prima del Play Store c\'è una prova chiusa. Serve un telefono Android e un account Google: giochi quando vuoi e resti iscritto per 14 giorni.';
-}
+/* Le due pagine (inglese in index.html, italiano in it/index.html) usano lo stesso script. */
+const BASE = new URL('.', document.currentScript.src);
+const TESTI = {
+  en: {
+    nome: 'Quarrymaster', vinto: 'Quarrymaster is down', perso: 'Quarrymaster won', ancora: 'One more round', riprova: 'Try again',
+    tempo: s => `It took you ${s} seconds. In the game it would drop a Sword.`, vita: p => `It had ${p}% health left.`,
+    schivati: n => n === 1 ? ' You dodged one attack.' : ` Attacks dodged: ${n}.`,
+  },
+  it: {
+    nome: 'Capocava', vinto: 'Capocava è a terra', perso: 'Capocava ha vinto', ancora: 'Un altro giro', riprova: 'Riprova',
+    tempo: s => `Ci hai messo ${s} secondi. Nel gioco ti lascerebbe una Spada.`, vita: p => `Gli restava il ${p}% di vita.`,
+    schivati: n => n === 1 ? ' Hai schivato un attacco.' : ` Attacchi schivati: ${n}.`,
+  },
+}[document.documentElement.lang];
 
 /* ---------- lo scontro con Capocava ---------- */
 {
@@ -26,7 +21,7 @@ if (LINK.store) {
   const dettaglio = document.getElementById('dettaglio'), via = document.getElementById('via');
   const L = 600, CX = 300, CY = 312, RAG = 262;           // spazio di gioco: 600 x 600
   const VITA = 40, AVVISO = 1, ROSSO = '232,60,44';
-  const carica = n => { const i = new Image(); i.onload = () => { if (!vivo) disegna(); }; i.src = `img/${n}.webp`; return i; };
+  const carica = n => { const i = new Image(); i.onload = () => { if (!vivo) disegna(); }; i.src = new URL(`img/${n}.webp`, BASE); return i; };
   let vivo = false, prima = 0, dito = null, S;
   const tasti = new Set();
   const nuovo = () => ({ t: 0, vita: VITA, vite: 3, eroe: { x: 300, y: 500, dx: 1, passo: 0 }, boss: { x: 300, y: 270, dx: -1, passo: 0 },
@@ -102,11 +97,10 @@ if (LINK.store) {
   const finisci = vinto => {
     vivo = false; dito = null; tasti.clear(); S.segni = [];
     tela.classList.remove('vivo');
-    esito.textContent = vinto ? 'Capocava è a terra' : 'Capocava ha vinto';
-    dettaglio.textContent = (vinto ? `Ci hai messo ${Math.round(S.t)} secondi. Nel gioco ti lascerebbe una Spada.`
-      : `Gli restava il ${Math.max(1, Math.round(S.vita / VITA * 100))}% di vita.`)
-      + (S.schivati === 1 ? ' Hai schivato un attacco.' : ` Attacchi schivati: ${S.schivati}.`);
-    via.textContent = vinto ? 'Un altro giro' : 'Riprova';
+    esito.textContent = vinto ? TESTI.vinto : TESTI.perso;
+    dettaglio.textContent = (vinto ? TESTI.tempo(Math.round(S.t)) : TESTI.vita(Math.max(1, Math.round(S.vita / VITA * 100))))
+      + TESTI.schivati(S.schivati);
+    via.textContent = vinto ? TESTI.ancora : TESTI.riprova;
     velo.hidden = false;
   };
 
@@ -165,10 +159,11 @@ if (LINK.store) {
       c.strokeText(n.n, n.x, n.y - n.t * 50); c.fillText(n.n, n.x, n.y - n.t * 50);
     }
     c.fillStyle = 'rgba(20,26,51,.88)'; c.fillRect(0, 0, L, 46);
-    c.textAlign = 'left'; c.font = '700 21px Testo,sans-serif'; c.fillStyle = '#f5ecd6'; c.fillText('Capocava', 16, 30);
-    c.fillStyle = '#39406b'; c.fillRect(120, 14, 330, 18);
-    c.fillStyle = '#e5452f'; c.fillRect(120, 14, 330 * Math.max(0, S.vita) / VITA, 18);
-    c.fillStyle = '#141a33'; c.fillRect(284, 14, 3, 18);
+    c.textAlign = 'left'; c.font = '700 21px Testo,sans-serif'; c.fillStyle = '#f5ecd6'; c.fillText(TESTI.nome, 16, 30);
+    const bx = 34 + c.measureText(TESTI.nome).width, bw = 450 - bx;   // la barra parte dopo il nome
+    c.fillStyle = '#39406b'; c.fillRect(bx, 14, bw, 18);
+    c.fillStyle = '#e5452f'; c.fillRect(bx, 14, bw * Math.max(0, S.vita) / VITA, 18);
+    c.fillStyle = '#141a33'; c.fillRect(bx + bw / 2 - 1, 14, 3, 18);
     for (let i = 0; i < 3; i++) {
       c.beginPath(); c.arc(492 + i * 38, 23, 12, 0, 7); c.fillStyle = i < S.vite ? '#3fbf9a' : '#39406b'; c.fill();
     }
